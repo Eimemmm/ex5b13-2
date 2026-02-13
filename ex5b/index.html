@@ -67,13 +67,25 @@
 			});
 		});
 	</script>
-	 			<script>
+		<script>
 function validateTemperature(temp) {
     if (temp === "" || isNaN(temp)) {
         alert("Please enter a valid number");
         return false;
     }
     return true;
+}
+
+function convertToUnit(temp, unit) {
+    if (unit === "F") {
+        return (temp * 9/5) + 32;
+    } 
+    else if (unit === "K") {
+        return temp + 273.15;
+    } 
+    else if (unit === "R") {
+        return temp * 4/5;
+    }
 }
 
 function convertTemperature() {
@@ -85,22 +97,18 @@ function convertTemperature() {
     }
 
     temp = parseFloat(temp);
-    let result;
 
-    if (unit === "F") {
-        result = (temp * 9/5) + 32;
-        alert("Result: " + result + " °F");
-    } else if (unit === "K") {
-        result = temp + 273.15;
-        alert("Result: " + result + " K");
-    } else if (unit === "R") {
-        result = temp * 4/5;
-        alert("Result: " + result + " °R");
-    }
+    let result = convertToUnit(temp, unit);
+
+    alert("Result: " + result);
 }
 
-document.querySelector("button").addEventListener("click", convertTemperature);
+document.querySelector("button")
+        .addEventListener("click", convertTemperature);
 </script>
+
+       
+
 
 </body>
 </html>
