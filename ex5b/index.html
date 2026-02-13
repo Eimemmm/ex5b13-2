@@ -68,5 +68,40 @@
 			});
 		});
 	</script>
+	 			<script>
+function validateTemperature(temp) {
+    if (temp === "" || isNaN(temp)) {
+        alert("Please enter a valid number");
+        return false;
+    }
+    return true;
+}
+
+function convertTemperature() {
+    let temp = document.getElementById("temp").value;
+    let unit = document.getElementById("unit").value;
+
+    if (!validateTemperature(temp)) {
+        return;
+    }
+
+    temp = parseFloat(temp);
+    let result;
+
+    if (unit === "F") {
+        result = (temp * 9/5) + 32;
+        alert("Result: " + result + " °F");
+    } else if (unit === "K") {
+        result = temp + 273.15;
+        alert("Result: " + result + " K");
+    } else if (unit === "R") {
+        result = temp * 4/5;
+        alert("Result: " + result + " °R");
+    }
+}
+
+document.querySelector("button").addEventListener("click", convertTemperature);
+</script>
+
 </body>
 </html>
