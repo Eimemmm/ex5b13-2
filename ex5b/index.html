@@ -31,8 +31,6 @@
 		</form>
 	</div>
 	<div id="result" style="margin-top:10px;margin-left:10px; font-size: 20px; color:red;">
-	</div>
-	
 	<script>
 	    $(document).ready(function(){
 			$("button").click(function(){
@@ -64,10 +62,12 @@
                     u1 = "Réaumur";
 			   }
 			   
-			   alert("Temperature is "+t1+" in "+u1);
+			   <div id="reslut"></div>
 			});
 		});
 	</script>
+	</div>
+	
 		<script>
 function validateTemperature(temp) {
     if (temp === "" || isNaN(temp)) {
@@ -98,15 +98,17 @@ function convertTemperature() {
     }
 
     temp = parseFloat(temp);
-
     let result = convertToUnit(temp, unit);
 
-    alert("Result: " + result);
+    // 👇 แสดงผลใน div แทน alert
+    document.getElementById("result").innerHTML =
+        "Temperature is " + result + " " + unit;
 }
 
 document.querySelector("button")
         .addEventListener("click", convertTemperature);
 </script>
+
 
        
 
